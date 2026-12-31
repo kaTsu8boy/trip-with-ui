@@ -3,24 +3,891 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>trip-with-ui</title>
+<meta name="robots" content="noindex, nofollow">
+<title>ふた家族、どこ行こう？｜子連れ1泊旅の6候補</title>
+<meta name="description" content="東京から1泊2日。ホテル3軒と一棟貸し3軒を、雨の日・お昼寝・大人の時間・移動と費用で比べる、ふた家族のための旅行先選び。">
+<meta property="og:title" content="ふた家族、どこ行こう？｜子連れ1泊旅の6候補">
+<meta property="og:description" content="海の生きものに会う？ それとも、遊べる家をまるごと借りる？ 6つの宿を比べて、希望を持ち寄ろう。">
+<meta property="og:type" content="website">
+<meta property="og:image" content="og.svg">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
-  * { box-sizing: border-box; }
-  body { margin:0; min-height:100svh; display:grid; place-items:center;
-         font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", sans-serif;
-         background: linear-gradient(160deg, #eaf4fb 0%, #fdf6ec 100%); color:#234; padding:24px; }
-  main { text-align:center; max-width:520px; }
-  .badge { display:inline-block; padding:6px 14px; border:1px solid #9db8c9; border-radius:999px;
-           font-size:13px; letter-spacing:.12em; color:#456; background:rgba(255,255,255,.6); }
-  h1 { font-size: clamp(34px, 9vw, 56px); margin:22px 0 10px; letter-spacing:.02em; }
-  p { font-size:17px; line-height:1.8; color:#456; margin:0; }
+:root{
+  --paper:#FAF7EF; --ink:#172B32; --blue:#1649C7; --yellow:#FFDA55; --verm:#EE6148;
+  --muted:#4A5B61; --line:#D8D2C2; --card:#FFFDF7; --soft:#F1EBDA;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto} *{transition:none!important; animation:none!important}}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",-apple-system,BlinkMacSystemFont,sans-serif;
+  font-size:16px;line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:4px}
+button{font:inherit;cursor:pointer}
+.wrap{max-width:1280px;margin:0 auto;padding:0 20px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(250,247,239,.94);border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.topbar .wrap{display:flex;align-items:center;gap:18px;min-height:52px}
+.topbar .brand{font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.topbar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.topbar nav::-webkit-scrollbar{display:none}
+.topbar nav a{color:var(--ink);text-decoration:none;font-size:14px;font-weight:700;padding:10px 10px;white-space:nowrap;border-radius:8px}
+.topbar nav a:hover{background:var(--soft)}
+/* cover */
+.cover{padding:34px 0 30px;border-bottom:3px solid var(--ink)}
+.cover-grid{display:grid;gap:22px}
+.kicker{display:inline-block;font-size:13px;font-weight:800;letter-spacing:.18em;border:2px solid var(--ink);padding:3px 12px;border-radius:999px;background:#fff}
+h1{font-size:40px;line-height:1.18;margin:16px 0 12px;font-weight:900;letter-spacing:.01em}
+h1 .u{background:linear-gradient(transparent 62%,var(--yellow) 62%)}
+.lead{font-size:18px;font-weight:700;margin:0 0 14px}
+.conds{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;padding:0;list-style:none}
+.conds li{font-size:14px;font-weight:700;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 13px}
+.cover-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border-radius:999px;
+  border:2px solid var(--ink);font-weight:800;text-decoration:none;font-size:16px;background:#fff;color:var(--ink)}
+.btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.primary:hover{background:#0F3AA3}
+.btn:hover{transform:translateY(-1px)}
+.questions{display:grid;gap:8px;margin:22px 0 0;padding:0;list-style:none}
+.questions li{font-weight:700;padding-left:26px;position:relative}
+.questions li::before{content:"？";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;
+  background:var(--verm);color:#fff;font-size:13px;font-weight:900;display:grid;place-items:center;line-height:1}
+.collage{border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:#DCEEF7;transform:rotate(.4deg)}
+.collage svg{display:block;width:100%;height:auto}
+.cover-note{font-size:13px;color:var(--muted);margin:10px 2px 0}
+@media(min-width:900px){
+  .cover{padding:56px 0 44px}
+  .cover-grid{grid-template-columns:1.05fr 1fr;align-items:center;gap:44px}
+  h1{font-size:76px}
+  .lead{font-size:21px}
+}
+/* sections */
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.sec-no{font-size:15px;font-weight:900;letter-spacing:.15em;color:var(--verm)}
+h2{font-size:30px;margin:0;font-weight:900;line-height:1.3}
+.sec-lead{color:var(--muted);margin:4px 0 22px;max-width:46em}
+@media(min-width:900px){h2{font-size:40px} section{padding-top:64px}}
+/* facility list */
+.cards{display:grid;gap:26px}
+@media(min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+@media(min-width:1080px){.cards{grid-template-columns:1fr 1fr 1fr}}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.card .art{position:relative;border-bottom:2px solid var(--ink)}
+.card .art svg{display:block;width:100%;height:auto;aspect-ratio:4/3}
+.card .num{position:absolute;top:10px;left:12px;font-size:34px;font-weight:900;line-height:1;
+  background:var(--yellow);border:2px solid var(--ink);border-radius:10px;padding:4px 10px}
+.photo-link{display:grid;place-items:center;gap:6px;aspect-ratio:4/3;text-decoration:none;color:var(--ink);
+  background:repeating-linear-gradient(-45deg,#F1EBDA 0 18px,#FAF7EF 18px 36px);padding:20px;text-align:center}
+.photo-link .pl-main{font-size:19px;font-weight:900;line-height:1.5;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:9px 20px}
+.photo-link .pl-sub{font-size:13px;font-weight:700;color:var(--muted)}
+.photo-link:hover .pl-main{background:var(--yellow)}
+.photo-img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#EFE9D8}
+.photo-cap{font-size:12.5px;color:var(--muted);font-weight:700;padding:8px 16px 0;line-height:1.6}
+.detail-photo{margin:0 0 6px}
+.detail-photo img{width:100%;border-radius:12px;border:2px solid var(--ink);display:block}
+.detail-photo figcaption{font-size:13px;color:var(--muted);font-weight:700;margin-top:6px;line-height:1.6}
+.card .art-tag{position:absolute;right:10px;bottom:8px;font-size:11px;font-weight:700;background:rgba(255,255,255,.88);
+  border:1px solid var(--line);border-radius:999px;padding:2px 9px;color:var(--muted)}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{margin:0;font-size:21px;line-height:1.4;font-weight:900}
+.card .meta{font-size:14px;font-weight:700;color:var(--muted);margin:0}
+.card .scene{margin:0}
+.card .concern{margin:0;font-size:14px;background:var(--soft);border-radius:10px;padding:9px 12px}
+.card .concern b{color:var(--verm)}
+.card .actions{display:flex;gap:10px;margin-top:auto;padding-top:8px}
+.card .actions .btn{flex:1;min-height:46px;padding:8px 10px;font-size:15px}
+.btn.ghost{background:#fff}
+.btn[aria-pressed="true"]{background:var(--yellow)}
+/* compare */
+.compare-tools{display:grid;gap:14px;margin-bottom:18px}
+.mode-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.chip{min-height:44px;padding:8px 18px;border-radius:999px;border:2px solid var(--ink);background:#fff;font-weight:800;position:relative}
+.chip[aria-pressed="true"]{background:var(--ink);color:#fff}
+.chip .bar{position:absolute;left:16px;right:16px;bottom:5px;height:4px;border-radius:2px;background:var(--yellow);
+  transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+.chip[aria-pressed="true"] .bar{transform:scaleX(1)}
+.cat-tabs,.item-tabs{display:flex;gap:8px;flex-wrap:wrap}
+.cat-tabs .chip,.item-tabs .chip{min-height:44px;font-size:15px}
+.item-tabs .chip{border-width:1px;border-color:var(--muted);font-weight:700}
+.item-tabs .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue)}
+.mobile-compare{display:grid;gap:12px}
+.mc-row{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.mc-row h3{margin:0 0 4px;font-size:17px;display:flex;gap:10px;align-items:baseline}
+.mc-row h3 .n{font-weight:900;color:var(--verm)}
+.mc-row p{margin:0}
+.src{font-size:12px;font-weight:700;white-space:nowrap}
+.pair-selects{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:end}
+.pair-selects label{font-size:13px;font-weight:800;display:grid;gap:5px}
+select{min-height:48px;font:inherit;font-weight:700;border:2px solid var(--ink);border-radius:10px;background:#fff;padding:8px;width:100%}
+.swap-btn{min-height:48px;min-width:48px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);font-weight:900;font-size:18px}
+.pair-head{position:sticky;top:52px;z-index:20;display:grid;grid-template-columns:1fr 1fr;gap:10px;
+  background:var(--paper);padding:10px 0;border-bottom:2px solid var(--ink)}
+.pair-head div{font-weight:900;font-size:17px}
+.pair-head .n{color:var(--verm);margin-right:6px}
+.pair-item{padding:16px 0;border-bottom:1px solid var(--line)}
+.pair-item h3{margin:0 0 10px;font-size:18px}
+.pair-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair-cols p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.table-scroll{display:none;overflow-x:auto;border:2px solid var(--ink);border-radius:14px;background:var(--card)}
+table.compare{border-collapse:separate;border-spacing:0;min-width:1180px;width:100%}
+table.compare th,table.compare td{padding:13px 15px;vertical-align:top;text-align:left;border-bottom:1px solid var(--line);font-size:15px;line-height:1.65}
+table.compare thead th{position:sticky;top:0;background:var(--soft);border-bottom:2px solid var(--ink);font-size:16px;z-index:2}
+table.compare tbody th{position:sticky;left:0;background:var(--paper);min-width:128px;border-right:1px solid var(--line);z-index:1}
+table.compare td.hl{background:#FFF6D8}
+@media(min-width:900px){
+  .table-scroll{display:block}
+  .mobile-compare,.pair-wrap,.mode-tabs,.cat-tabs,.item-tabs{display:none!important}
+}
+.note{font-size:14px;color:var(--muted)}
+/* wish */
+.wish-box{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:20px}
+.wish-box + .wish-box{margin-top:18px}
+.wish-box h3{margin:0 0 10px;font-size:21px}
+.pick-grid{display:grid;gap:10px;margin:8px 0 18px}
+@media(min-width:700px){.pick-grid{grid-template-columns:1fr 1fr}}
+.pick{display:flex;gap:12px;align-items:center;text-align:left;min-height:56px;padding:10px 14px;
+  border:2px solid var(--line);border-radius:14px;background:#fff;font-weight:800;position:relative;width:100%}
+.pick .n{font-weight:900;color:var(--verm);font-size:19px}
+.pick .rank{margin-left:auto;font-size:13px;font-weight:900;background:var(--yellow);border:1.5px solid var(--ink);
+  border-radius:999px;padding:2px 11px;display:none;white-space:nowrap}
+.pick[aria-pressed="true"]{border-color:var(--ink);background:#FFF6D8}
+.pick[aria-pressed="true"] .rank{display:inline-block}
+.pick::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:4px;border-radius:2px;background:var(--yellow);
+  transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+.pick[aria-pressed="true"]::after{transform:scaleX(1)}
+.reason-grid{display:flex;flex-wrap:wrap;gap:9px;margin:8px 0 6px}
+.field-label{font-weight:900;margin:16px 0 4px}
+.field-hint{font-size:13px;color:var(--muted);margin:0}
+.share-preview{background:var(--soft);border-radius:12px;padding:14px 16px;white-space:pre-wrap;word-break:break-all;margin:14px 0}
+.share-actions{display:flex;flex-wrap:wrap;gap:10px}
+.result-marks{display:flex;gap:10px;align-items:center;font-size:30px;font-weight:900;margin:6px 0}
+.result-marks .mark{border:2.5px solid var(--ink);background:var(--yellow);border-radius:12px;padding:2px 14px}
+textarea.share-text{width:100%;min-height:96px;font:inherit;border:2px solid var(--ink);border-radius:12px;padding:12px;background:#fff}
+.received-list{margin:0;padding-left:1.3em}
+.empty-msg{color:var(--muted)}
+/* sources */
+.sources{display:grid;gap:16px}
+@media(min-width:900px){.sources{grid-template-columns:1fr 1fr}}
+.src-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.src-card h3{margin:0 0 6px;font-size:17px}
+.src-card ul{margin:0;padding-left:1.2em;font-size:14px;word-break:break-all}
+footer{margin-top:56px;border-top:3px solid var(--ink);padding:26px 0 44px;color:var(--muted);font-size:14px}
+/* dialog */
+dialog{border:3px solid var(--ink);border-radius:20px;background:var(--paper);color:var(--ink);
+  width:min(860px,calc(100vw - 24px));max-height:calc(100svh - 32px);padding:0}
+dialog::backdrop{background:rgba(23,43,50,.55)}
+.dlg-head{position:sticky;top:0;background:var(--paper);border-bottom:2px solid var(--ink);
+  display:flex;gap:14px;align-items:flex-start;padding:18px 20px 14px;z-index:2}
+.dlg-head h3{margin:0;font-size:24px;line-height:1.35}
+.dlg-head .meta{margin:2px 0 0;color:var(--muted);font-weight:700;font-size:14px}
+.dlg-close{margin-left:auto;flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-size:20px;font-weight:900}
+.dlg-body{padding:6px 20px 26px}
+.dlg-body h4{margin:24px 0 6px;font-size:18px;border-left:6px solid var(--yellow);padding-left:10px}
+.dlg-body p,.dlg-body li{line-height:1.75}
+.dlg-body ul{margin:4px 0;padding-left:1.3em}
+.plan-tag{display:inline-block;font-size:12px;font-weight:900;border:1.5px solid var(--blue);color:var(--blue);
+  border-radius:999px;padding:1px 10px;margin-right:6px;vertical-align:2px}
+.fact-tag{display:inline-block;font-size:12px;font-weight:900;border:1.5px solid var(--verm);color:var(--verm);
+  border-radius:999px;padding:1px 10px;margin-right:6px;vertical-align:2px}
 </style>
 </head>
 <body>
-<main>
-  <span class="badge">COMING SOON</span>
-  <h1>trip-with-ui</h1>
-  <p>準備中です。<br>もう少しお待ちください。</p>
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand">ふた家族、どこ行こう？</span>
+    <nav aria-label="ページ内">
+      <a href="#list">6つの宿</a><a href="#compare">比べる</a><a href="#wish">希望を持ち寄る</a><a href="#sources">出典</a>
+    </nav>
+  </div>
+</header>
+
+<div class="cover">
+  <div class="wrap cover-grid">
+    <div>
+      <span class="kicker">東京から1泊2日</span>
+      <h1>ふた家族、<br><span class="u">どこ行こう？</span></h1>
+      <p class="lead">東京から1泊。海の生きものに会う？　それとも、遊べる家をまるごと借りる？</p>
+      <ul class="conds">
+        <li>大人4人と子ども3人（0歳・2歳・7歳）</li>
+        <li>ホテル3軒・一棟貸し3軒</li>
+        <li>番号は表示順で、順位ではありません</li>
+      </ul>
+      <div class="cover-cta">
+        <a class="btn primary" href="#compare">6つの宿を比べる</a>
+        <a class="btn" href="#list">6つの候補を見る</a>
+      </div>
+      <ul class="questions">
+        <li>雨でも、3人それぞれに遊ぶ場所がある？</li>
+        <li>お昼寝の間、ほかの人は何ができる？</li>
+        <li>子どもが寝た後、大人4人で話せる？</li>
+      </ul>
+    </div>
+    <div>
+      <div class="collage" role="img" aria-label="海と山とお城の滑り台をひと続きに描いたイメージイラスト。青い電車が横切っている。">
+        <svg viewBox="0 0 800 560" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect width="800" height="560" fill="#DCEEF7"/>
+          <circle cx="668" cy="96" r="52" fill="#FFDA55" stroke="#172B32" stroke-width="5"/>
+          <path d="M0 300 L170 150 L300 262 L430 128 L560 268 L800 170 L800 560 L0 560 Z" fill="#B9D6C5" stroke="#172B32" stroke-width="5" stroke-linejoin="round"/>
+          <path d="M392 168 L430 128 L470 170 L446 158 L430 176 L412 158 Z" fill="#FFFDF7"/>
+          <path d="M0 392 Q120 362 240 392 T480 392 T800 388 L800 560 L0 560 Z" fill="#7FC4DE" stroke="#172B32" stroke-width="5"/>
+          <path d="M40 452 q40-22 80 0 t80 0 t80 0" fill="none" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round"/>
+          <path d="M470 486 q40-22 80 0 t80 0" fill="none" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round"/>
+          <g stroke="#172B32" stroke-width="5" stroke-linejoin="round">
+            <rect x="96" y="238" width="118" height="128" fill="#FFF3D6"/>
+            <rect x="82" y="206" width="40" height="62" fill="#FFF3D6"/>
+            <rect x="188" y="206" width="40" height="62" fill="#FFF3D6"/>
+            <path d="M76 208 L102 168 L128 208 Z" fill="#EE6148"/>
+            <path d="M182 208 L208 168 L234 208 Z" fill="#EE6148"/>
+            <rect x="138" y="306" width="34" height="60" rx="16" fill="#1649C7"/>
+            <path d="M214 366 Q300 392 330 448 L286 462 Q252 414 196 392 Z" fill="#FFDA55"/>
+          </g>
+          <g>
+            <path d="M0 512 L800 470" stroke="#1649C7" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/>
+            <g transform="rotate(-3 560 452)">
+              <rect x="478" y="416" width="168" height="58" rx="16" fill="#1649C7" stroke="#172B32" stroke-width="5"/>
+              <rect x="496" y="430" width="34" height="26" rx="5" fill="#FFFDF7"/>
+              <rect x="542" y="430" width="34" height="26" rx="5" fill="#FFFDF7"/>
+              <rect x="588" y="430" width="34" height="26" rx="5" fill="#FFDA55"/>
+              <circle cx="514" cy="484" r="13" fill="#172B32"/><circle cx="612" cy="484" r="13" fill="#172B32"/>
+            </g>
+          </g>
+          <path d="M300 470 q26-34 62-30 q-8 14-4 24 q22-4 34 8 q-40 26-92-2z" fill="#FFFDF7" stroke="#172B32" stroke-width="4" stroke-linejoin="round"/>
+          <circle cx="382" cy="452" r="4" fill="#172B32"/>
+        </svg>
+      </div>
+      <p class="cover-note">表紙の絵はイメージイラストです。各候補の写真は公式サイトの実写です。</p>
+    </div>
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="list" aria-labelledby="list-h">
+    <div class="sec-head"><span class="sec-no">01</span><h2 id="list-h">6つの宿</h2></div>
+    <p class="sec-lead">ホテル3軒、一棟貸し3軒。どれも「そこで過ごす一場面」と「気になる条件」を1つずつ添えました。写真は各施設の公式サイトのものです。詳しく見ても、比較に入れてもOK。</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section id="compare" aria-labelledby="compare-h">
+    <div class="sec-head"><span class="sec-no">02</span><h2 id="compare-h">比べてみる</h2></div>
+    <p class="sec-lead">同じ条件で並べました。日程が未定なので、料金は「体系」と「別途かかる費用」中心です。公式で確認できなかった点は「要確認」と書いています（確認日：2026年12月31日）。</p>
+    <div class="compare-tools">
+      <div class="mode-tabs" role="group" aria-label="比較の表示方法">
+        <button type="button" class="chip" id="mode-item" aria-pressed="true">項目で見る<span class="bar"></span></button>
+        <button type="button" class="chip" id="mode-pair" aria-pressed="false">2つを並べる<span class="bar"></span></button>
+      </div>
+      <div class="cat-tabs" id="cat-tabs" role="group" aria-label="項目の分類"></div>
+      <div class="item-tabs" id="item-tabs" role="group" aria-label="比べる項目"></div>
+    </div>
+    <div class="mobile-compare" id="mobile-compare"></div>
+    <div class="pair-wrap" id="pair-wrap" hidden>
+      <div class="pair-selects">
+        <label>左の宿<select id="pair-a" aria-label="左に並べる宿"></select></label>
+        <button type="button" class="swap-btn" id="pair-swap" aria-label="左右を入れ替える">⇄</button>
+        <label>右の宿<select id="pair-b" aria-label="右に並べる宿"></select></label>
+      </div>
+      <div class="pair-head" id="pair-head"></div>
+      <div id="pair-body"></div>
+    </div>
+    <div class="table-scroll" id="table-scroll" tabindex="0" aria-label="6施設の比較表（横スクロールできます）"></div>
+    <p class="note">※「要確認」は「ない」という意味ではなく、公式ページで裏付けが取れなかった項目です。予約前に聞くべきことを各宿の詳細にまとめています。</p>
+  </section>
+
+  <section id="wish" aria-labelledby="wish-h">
+    <div class="sec-head"><span class="sec-no">03</span><h2 id="wish-h">希望を持ち寄る</h2></div>
+    <p class="sec-lead">第1候補と、あれば第2候補を選んで、理由を最大2つ。リンクで送り合うだけなので、ログインは不要です。自動で決まったり予約されたりはしません。</p>
+    <div id="received-area"></div>
+    <div class="wish-box" id="own-box">
+      <h3 id="own-title">わが家の希望</h3>
+      <p class="field-label">候補を選ぶ（1つ目が第1候補、2つ目が第2候補）</p>
+      <div class="pick-grid" id="pick-grid"></div>
+      <p class="field-label">理由は？（最大2つ）</p>
+      <div class="reason-grid" id="reason-grid"></div>
+      <p class="field-hint">選んだ内容はこの端末にだけ保存されます。保存できない端末でも、その場で送れます。</p>
+      <div id="share-area"></div>
+    </div>
+    <div id="result-area"></div>
+  </section>
+
+  <section id="sources" aria-labelledby="sources-h">
+    <div class="sec-head"><span class="sec-no">04</span><h2 id="sources-h">出典・確認日</h2></div>
+    <p class="sec-lead">情報は各施設の公式サイトと、公式から案内される予約ページをもとに、2026年12月31日に確認しました。料金・営業時間・対象年齢は変わることがあるので、予約前に公式ページで最新をご確認ください。</p>
+    <div class="sources" id="sources-grid"></div>
+  </section>
 </main>
+
+<footer>
+  <div class="wrap">
+    <p>ふた家族、どこ行こう？ ― 東京から1泊2日、6候補の比較メモ。番号は表示順であり順位ではありません。星評価や順位付けは置いていません。</p>
+  </div>
+</footer>
+
+<dialog id="detail-dialog" aria-labelledby="dlg-title">
+  <div class="dlg-head">
+    <div><h3 id="dlg-title"></h3><p class="meta" id="dlg-meta"></p></div>
+    <button type="button" class="dlg-close" id="dlg-close" aria-label="詳細を閉じる">×</button>
+  </div>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<script>
+"use strict";
+const CHECKED = "2026年12月31日確認";
+const REASONS = [
+  {code:"access", label:"移動が楽"},
+  {code:"baby", label:"赤ちゃん設備"},
+  {code:"rain", label:"雨でも遊べる"},
+  {code:"adults", label:"大人の時間"},
+  {code:"budget", label:"予算"},
+  {code:"experience", label:"体験"}
+];
+const ITEMS = [
+  {key:"rain", label:"雨の日の過ごし方", cat:"play"},
+  {key:"toddler", label:"2歳の遊び", cat:"play"},
+  {key:"seven", label:"7歳の遊び・体験", cat:"play"},
+  {key:"baby", label:"0歳の設備", cat:"baby"},
+  {key:"adults", label:"大人4人の時間", cat:"stay"},
+  {key:"rooms", label:"2家族の部屋・水回り", cat:"stay"},
+  {key:"access", label:"移動", cat:"move"},
+  {key:"price", label:"料金体系・別途費用", cat:"move"}
+];
+const CATS = [
+  {key:"play", label:"遊び"},
+  {key:"baby", label:"赤ちゃん"},
+  {key:"stay", label:"大人と宿"},
+  {key:"move", label:"移動・費用"}
+];
+/* compare: [本文, 出典URL] */
+const FACILITIES = [
+{
+  id:"01", short:"鴨川", name:"鴨川シーワールドホテル", area:"千葉・鴨川", type:"ホテル",
+  scene:"午前はみんなで水族館へ。午後はお昼寝組と、もう一度イルカを見たい組に分かれる。",
+  concern:"宿泊者無料入館が、選ぶプラン・予約経路でも全員分つくか要確認。",
+  art:"aquarium",
+  photo:{label:"水族館とホテルの写真", url:"https://www.kamogawa-seaworld.jp/hotel/", img:"photos/01-kamogawa-orca.jpg", caption:"鴨川シーワールド（水族館）のシャチパフォーマンス。ホテルは水族館に直結しています", alt:"屋根のある観覧席の前で、3頭のシャチが水面から跳ね上がっている"},
+  compare:{
+    rain:["水族館と直結し、宿泊者は当日・翌日に何度でも入館できる案内。昼寝組と再入館組に分かれやすい。ただし客室利用は15:00以降が前提で、パフォーマンスは天候等で変更・中止の場合あり。","https://www.kamogawa-seaworld.jp/hotel/"],
+    toddler:["展示・パフォーマンス観覧と、食事時間帯のキッズルーム（夕17:00〜20:30／朝7:00〜9:30、専任スタッフなし）が中心。代表的なふれあい体験は4歳以上対象で、2歳は参加不可。","https://www.kamogawa-seaworld.jp/hotel/facilities/kids/"],
+    seven:["イルカにタッチ650円、イルカコミュニケーションタイム1,050円など体験候補あり。公式ホテルHP予約者はディスカバリーガイダンスを20日前から3種類まで購入可。身長制限と保護者同伴・チケット要否は要確認。","https://www.kamogawa-seaworld.jp/price_ticket/discovery/"],
+    baby:["バイキングで7〜11か月向け離乳食3種が無料。授乳室7:00〜20:00、哺乳瓶消毒用電子レンジ、粉ミルク販売あり。客室用ベビーベッドの台数・予約要否とハイハイ区画は要確認。0〜3歳の子ども布団は1,100円。","https://www.kamogawa-seaworld.jp/hotel/facilities/kids/"],
+    adults:["夕食バイキング17:00〜20:30、朝食7:00〜9:30で準備・片付けなし。温泉大浴場は夜15:00〜25:00／朝5:00〜9:00、全室オーシャンビュー。子どもが寝た後は交代で温泉、が現実的。","https://www.kamogawa-seaworld.jp/hotel/dishes/"],
+    rooms:["一般客室は10畳和室・バス／トイレ付。2室の隣室確約、エレベーターの有無、各室の定員・寝具構成は要確認。","https://www.kamogawa-seaworld.jp/hotel/stay/"],
+    access:["東京駅から特急わかしおで安房鴨川駅まで約2時間、駅から無料送迎バス約10分（ダイヤは日程で変わる）。車は海ほたるPAから約1時間10分が公式目安で、東京起点の総時間・高速料金は経路次第。","https://www.kamogawa-seaworld.jp/access/route/"],
+    price:["日程未定のため総額は出せません。子ども宿泊料金の区分（7歳・2歳・0歳）は公式で確認できず要確認。別途は0〜3歳布団1,100円、体験料金、別注料理など。通常入館料は大人3,300円・小人2,000円・幼児（4歳以上）1,300円で、無料入館がつけば不要。","https://www.kamogawa-seaworld.jp/price_ticket/admission/"]
+  },
+  detail:{
+    ages:"0歳は離乳食・授乳室・哺乳瓶消毒まで揃い、食事の心配が少ない。2歳は観覧とキッズルームが中心で、ふれあい体験は4歳以上が多く参加できない。7歳はイルカ体験など「ここでしか」が一番多い。",
+    swap:"再入館できるので、お昼寝組が客室に残り、元気組が水族館へ戻る交代がしやすい。チェックイン15:00前は客室で寝かせられない点だけ注意。",
+    life:"夕・朝ともバイキングで、大人の準備・片付けはなし。客室は10畳和室・バス／トイレ付が基本。隣室確約とエレベーターは要確認。",
+    rain:"水族館自体が屋内中心で、雨でも一日が組み立てやすい。屋外パフォーマンスは天候で変更・中止の場合あり。",
+    plan:"初日午後：到着後に水族館をひと回り→15:00チェックイン→昼寝組と再入館組に分かれる→夕食バイキング→交代で温泉。翌日午前：朝食→開館と同時に水族館へ再入館→10:00チェックアウト前後に荷物をまとめる。",
+    cost:"料金体系は日程で変わり、子ども料金区分も要確認のため、ここでは総額を出しません。別途費用は体験料金、0〜3歳布団1,100円、別注料理など。無料入館の対象プランかどうかで入館料分が大きく変わります。",
+    confirm:["候補日が水族館・ホテル双方の休館日に当たらないか（休館日が互いにずれます）","予約プランに宿泊者全員分の2日間無料入館が含まれるか、チェックイン前の入館・荷物預かりの可否","客室用ベビーベッドの有無・台数・予約要否、ハイハイできる場所の有無","7歳の身長で参加できる体験と保護者同伴・チケット要否、2歳が参加できる体験の有無","2室の隣室確約、各室の定員・寝具、エレベーターの有無","子ども料金区分と入湯税等を含めた2室分の総額、駐車場の無料可否"],
+    links:[["公式・ホテル","https://www.kamogawa-seaworld.jp/hotel/"],["公式・水族館","https://www.kamogawa-seaworld.jp/"],["営業時間・休館日","https://www.kamogawa-seaworld.jp/guide/time/"],["キッズ情報","https://www.kamogawa-seaworld.jp/hotel/facilities/kids/"],["アクセス","https://www.kamogawa-seaworld.jp/access/route/"]]
+  }
+},
+{
+  id:"02", short:"伊東", name:"ホテル アンダものがたり 伊東", area:"静岡・伊東", type:"ホテル",
+  scene:"赤ちゃんは月齢別の離乳食、上の子たちは木のおもちゃと乗りもの広場へ。大人は飲み放題と貸切風呂。",
+  concern:"ベビーベッド等のレンタルを事前予約で確保できるか、送迎バスの最新時刻が要確認。",
+  art:"wood",
+  photo:{label:"木育ひろばとキッズエリアの写真", url:"https://www.andamonogatari.jp/kids", img:"photos/02-anda-exterior.jpg", caption:"ホテル アンダものがたり 伊東の外観（ウェルカムベビーのお宿認定）", alt:"緑に囲まれたホテルの外観。1階はガラス張りで、テラスにハンギングチェアがある"},
+  compare:{
+    rain:["屋内キッズエリア、カラオケ、漫画ライブラリー、映画館、貸切風呂で館内完結しやすい。チェックイン前も13:00から客室・風呂以外の館内施設を利用可（客室キーは15:00から）。","https://www.andamonogatari.jp/"],
+    toddler:["1階キッズエリア（無料）にボールプール・ゲームコーナー・屋内乗りもの広場、木育ひろば。レストラン前に「わんこバスの映画館」（8:00〜23:00）。各遊具の年齢制限は要確認。","https://www.andamonogatari.jp/kids"],
+    seven:["カラオケ（予約不要）、ゲームコーナー、漫画ライブラリー、工作ルーム、お仕事体験などが館内に。対象年齢・実施時間・予約要否の詳細は要確認。屋上遊具は8:00〜19:00で、年齢・身長制限と雨天時の扱いも要確認。","https://www.andamonogatari.jp/kids"],
+    baby:["夕食時に5〜12か月向け離乳食ビュッフェを無料提供。ベビールーム（おむつ替え台・授乳ケープ・哺乳瓶除菌乾燥機）、ハイハイ期対応のパセランドルーム（37㎡、内風呂付）、全客室に電子レンジ。ベビーベッドの台数・予約要否と朝食時の離乳食は要確認。","https://www.andamonogatari.jp/kids"],
+    adults:["夕食ビュッフェ（2部制・100分、アルコール飲み放題付き）、21:00〜23:00の無料夜食ラーメンとバータイム、貸切風呂（無料・事前予約不要）。子どもが寝た後の大人時間が一番組みやすい部類。","https://www.andamonogatari.jp/"],
+    rooms:["パセランドルームは2〜4名・37㎡・内風呂付。その他客室の定員・寝具・風呂トイレ構成、隣室確約、エレベーターの有無は要確認。","https://www.andamonogatari.jp/kids"],
+    access:["東京駅から特急踊り子で伊東駅まで約1時間40分、駅から無料送迎バス約15分（往路は予約時に申込み）。公式内の送迎時刻表記に不一致があり要確認。車は伊東駅から14分、駐車場33台・無料。","https://www.andamonogatari.jp/"],
+    price:["子ども料金が明記あり：小学生は大人料金の70％、3歳〜未就学（食事・布団あり）50％、0〜2歳（食事・布団なし）0円。つまり7歳は70％、2歳と0歳は0円区分。夕朝食・飲み放題・夜食・貸切風呂等を含む案内で、入湯税など別途費用は要確認。","https://www.andamonogatari.jp/"]
+  },
+  detail:{
+    ages:"0歳は月齢別離乳食とベビールーム、ハイハイ対応客室まで揃う。2歳は乗りもの広場とボールプール、木育ひろば。7歳は工作・お仕事体験・カラオケなど館内施設が幅広いが、詳細条件は要確認。",
+    swap:"13:00から館内施設が使えるので、到着後すぐ遊び組と休憩組に分かれやすい。客室は15:00からなので、早い昼寝はベビーカー等での対応になる。",
+    life:"夕・朝ともビュッフェで準備・片付けなし。貸切風呂は無料・予約不要で、家族単位で入りやすい。2室の構成と隣室確約は要確認。",
+    rain:"屋内施設が多く、雨でも館内で完結しやすい。屋上遊具と足湯は天候次第で、雨天時の利用可否は要確認。",
+    plan:"初日午後：13:00頃から館内施設で遊ぶ→15:00客室へ→夕食ビュッフェ（1部・2部を選択）→貸切風呂→21:00から大人の夜食・バータイム。翌日午前：朝食→キッズエリアや屋上で遊ぶ→11:00チェックアウト。",
+    cost:"子ども料金区分が明確で、見積もりが立てやすい宿です。総額は日程と客室タイプで決まるため、ここでは出しません。入湯税など現地で払う費用の有無は要確認。",
+    confirm:["ベビーベッド等のレンタル品を事前予約で確保できるか、粉ミルクの用意、朝食時の離乳食の範囲","木育ひろば・屋上遊具・乗りもの広場などの対象年齢と雨天時の利用可否","7歳向け工作・お仕事体験の内容、時間、予約要否","2室の客室タイプ・定員・寝具・風呂トイレ構成と隣室確約、エレベーターの有無","送迎バスの最新時刻と7人分の申込方法","入湯税など別途費用を含めた2室分の総額、チェックアウト後の館内施設利用可否"],
+    links:[["公式トップ","https://www.andamonogatari.jp/"],["公式・キッズ","https://www.andamonogatari.jp/kids"]]
+  }
+},
+{
+  id:"03", short:"八ヶ岳", name:"グランドメルキュール八ヶ岳リゾート＆スパ", area:"山梨・北杜", type:"ホテル",
+  scene:"地下の屋内遊び場「杜の8」で、未就学児エリアと小学生向けタワーに分かれて遊ぶ。",
+  concern:"杜の8は11:00〜14:00が中休み。昼寝の居場所と、7歳の身長120cm条件が鍵。",
+  art:"tower",
+  photo:{label:"杜の8の遊具の写真", url:"https://grand-mercure-yatsugatake-resortandspa.jp/activities/mori_no_8/", img:"photos/03-mercure-slide.jpg", caption:"グランドメルキュール八ヶ岳の屋内プレイグラウンド「杜の8」の滑り台", alt:"芝生の丘のような山に木の滑り台があり、子ども2人が滑っている"},
+  compare:{
+    rain:["屋内遊び場「杜の8」（7:00〜11:00／14:00〜20:00）と、畳の森のラウンジ（本約4,000冊）で雨でも館内完結。ただし杜の8は11:00〜14:00中休みで、チェックイン15:00前は客室で昼寝できない。","https://grand-mercure-yatsugatake-resortandspa.jp/lp/family/"],
+    toddler:["0〜6歳未就学児向けキッズマウンテンエリアと、3階のトレイン／サウンド／アクティビティルーム（木製ボールプール等）が使える。踏み台・補助便座の貸出あり、大浴場は年齢制限なしでベビーバスあり。","https://grand-mercure-yatsugatake-resortandspa.jp/activities/mori_no_8/"],
+    seven:["アリの巣タワー（チューブスライダー、ネットブリッジ等）は小学生まで対象。「星空サーキット」は小学生以上かつ身長120cm以上で、身長次第。卓球は7:00〜23:00まで長く使える。","https://grand-mercure-yatsugatake-resortandspa.jp/activities/mori_no_8/"],
+    baby:["畳でハイハイできるベビーコンフォートルーム、杜の8内の授乳室（個室ブース）、おむつ用ごみ箱のある客室、5〜12か月向け離乳食あり。ベビーベッドは数に限りがあり、客室タイプによってはベビー布団貸出になる。調乳用のお湯・哺乳瓶洗浄は要確認。","https://grand-mercure-yatsugatake-resortandspa.jp/faq/"],
+    adults:["夕・朝ビュッフェ、ラウンジのドリンク・おつまみ、温泉大浴場（15:00〜24:00／翌5:30〜10:00）がオールインクルーシブに含まれる。昼食営業はなし。夕食90分・朝食60分の滞在目安で、食事時間はチェックイン時に指定。","https://grand-mercure-yatsugatake-resortandspa.jp/faq/"],
+    rooms:["例：和モダンファミリールーム36㎡・定員5〜8名・ユニットバス、ベッド＋布団3組（布団敷きはセルフ）。階数・眺望指定は不可と案内され、隣室確約とエレベーター・ベビーカー動線は要確認。","https://grand-mercure-yatsugatake-resortandspa.jp/faq/"],
+    access:["新宿から特急あずさ約2時間→小淵沢→小海線約15分→甲斐大泉→送迎バス約3分（宿泊者専用・先着順、時刻表あり）。東京駅起点の総額は日付・座席で変わる。車は首都圏から約2時間、長坂ICから約15分が公式目安。","https://grand-mercure-yatsugatake-resortandspa.jp/access/"],
+    price:["オールインクルーシブ（夕朝食・ラウンジ・大浴場込み）が基本。公式表記では小学生は大人同料金、0〜2歳添い寝は無料（食事も無料）、3〜6歳未就学児は食事・寝具利用で大人同料金。2歳の扱いと入湯税等の別途費用は要確認。総額は日程未定のため出しません。","https://grand-mercure-yatsugatake-resortandspa.jp/plan/consecutivenights26/"]
+  },
+  detail:{
+    ages:"0歳は畳の客室と授乳室、離乳食あり。2歳は未就学児エリアと3階の遊び部屋。7歳はアリの巣タワーが本命で、星空サーキットは身長120cm以上が条件。",
+    swap:"遊び場とラウンジが館内に集まっているので交代しやすい反面、杜の8の中休み（11:00〜14:00）とチェックイン15:00の間、昼寝の場所をどうするか先に決めておきたい。",
+    life:"夕・朝ビュッフェとラウンジ込みで、食事の準備・片付けはなし。客室はユニットバスのタイプもあり、2室の隣室確約は要確認。",
+    rain:"屋内遊び場＋ラウンジ＋温泉で、雨でも館内完結。遊び場の中休み時間だけ、過ごし方を決めておく必要がある。",
+    plan:"初日午後：14:00から杜の8で遊ぶ→15:00チェックイン→昼寝組は客室、遊び組は杜の8やラウンジ→夕食ビュッフェ→交代で温泉。翌日午前：朝食→7:00から杜の8で遊び納め→チェックアウト。",
+    cost:"大人料金の人数換算が鍵です（小学生は大人同料金、0〜2歳添い寝無料という公式表記）。2歳の区分と別途費用を確認すれば、2室分の見積もりが立てられます。",
+    confirm:["杜の8の現行規約：6歳未満の保護者同伴、遊具ごとの対象年齢、靴下等の持ち物","7歳の身長が120cm以上か（星空サーキットの可否）","ベビーベッド／ベビー布団の台数と確約、調乳・哺乳瓶洗浄の設備","2室の隣室／同フロア確約、客室タイプごとの風呂・トイレ形式、エレベーターとベビーカー動線","2歳の料金区分、入湯税・駐車場等の別途費用、希望日での2室総額","送迎バスの希望便に7人全員乗れるか（先着順）"],
+    links:[["公式・ファミリー","https://grand-mercure-yatsugatake-resortandspa.jp/lp/family/"],["公式・杜の8","https://grand-mercure-yatsugatake-resortandspa.jp/activities/mori_no_8/"],["公式FAQ","https://grand-mercure-yatsugatake-resortandspa.jp/faq/"],["アクセス","https://grand-mercure-yatsugatake-resortandspa.jp/access/"]]
+  }
+},
+{
+  id:"04", short:"木更津", name:"泊まれるお城 Cocon Garden", area:"千葉・木更津", type:"一棟貸し",
+  scene:"お城の中で探検。室内滑り台とシアタールーム、衣装を借りて写真を撮る。",
+  concern:"チェックイン16:00〜・荷物預かり不可。風呂・トイレの数と滑り台の対象年齢が要確認。",
+  art:"castle",
+  photo:{label:"お城と滑り台の写真", url:"https://prtimes.com/main/html/rd/p/000000001.000134765.html", img:"photos/04-cocon-castle.jpg", caption:"泊まれるお城 Cocon Gardenのお城の部屋。右側が大きな滑り台です", alt:"青空と雲の天井、城壁のような壁とアーチ、右側に大きな滑り台がある室内"},
+  compare:{
+    rain:["貸切の室内遊び場なので雨でも遊べ、寝室2部屋で昼寝を分けやすい。ただしチェックイン16:00〜／アウト〜10:00、荷物預かり不可で、到着前・出発後の昼寝場所は別途必要。21:00〜9:00は騒音配慮。","https://app.notion.com/p/Cocon-Garden-Guide-33148e73865c8069bcfcd2d1e70afecf"],
+    toddler:["割れない子ども用カトラリー、ハイチェア、2歳以上分の歯ブラシ・ミニバスタオルあり。室内滑り台は小さい子は大人と一緒に利用するルールで、対象年齢は要確認。","https://app.notion.com/p/Cocon-Garden-Guide-33148e73865c8069bcfcd2d1e70afecf"],
+    seven:["大きな室内滑り台、お城の仕掛け、無料貸出衣装、秘密基地のようなシアタールームで屋内完結。年齢・身長・体重の制限は明記がなく要確認。","https://prtimes.com/main/html/rd/p/000000001.000134765.html"],
+    baby:["ベビー布団1組、ハイローチェア／ハイチェア、ベビーOKの無添加ソープ、洗濯機・乾燥機あり。授乳スペース・調乳・離乳食提供は明記がなく、食事は持ち込み・自炊前提。ハイハイできる床面の範囲も要確認。","https://app.notion.com/p/Cocon-Garden-Guide-33148e73865c8069bcfcd2d1e70afecf"],
+    adults:["食事提供の案内はなく、キッチン（食洗機あり）で自炊か宅配。車で約5分に大型イオン、Uber Eats等も利用可。屋外BBQは事前予約・別料金で設置と片付けは利用者。準備・片付けの負担は大人側に残る。","https://page.line.me/734badih"],
+    rooms:["常設の個室寝室は2部屋（セミダブルベッド2台×2部屋）。全体は5部屋で布団を好きな部屋に敷く運用も案内あり。風呂・トイレの数と階、寝室の配置、階段の柵は要確認。","https://app.notion.com/p/Cocon-Garden-Guide-33148e73865c8069bcfcd2d1e70afecf"],
+    access:["バスターミナル東京八重洲〜木更津駅西口の高速バスはおおむね64〜74分（大人1,500円・小児750円）。木更津駅から施設までの距離・タクシー案内は要確認。車はアクアラインで東京・横浜から約1時間が開業時案内、駐車場は敷地内3台まで無料。","https://www.nitto-kotsu.co.jp/at-%e6%9c%a8%e6%9b%b4%e6%b4%a5%e6%9d%b1%e4%ba%ac%e7%b7%9a%ef%bc%882026-1-01%ef%bd%9e%ef%bc%89/"],
+    price:["公式LINE予約の基本料金（4名まで、1歳以下無料・税込）は平日33,000円〜、金曜・祝前日49,500円〜、土曜77,000円〜、日曜・祝日44,000円〜。5名以上は1名4,400円追加で2歳以上は大人と同料金。この組は課金6人で追加8,800円、目安は平日41,800円〜／土曜85,800円〜。食事別、清掃費の有無は要確認。","https://page.line.me/734badih/faq/1774457146091863"]
+  },
+  detail:{
+    ages:"0歳はベビー布団とハイチェア、洗濯機・乾燥機が頼れる。2歳は滑り台を大人と一緒に。7歳は滑り台・衣装・シアタールームで探検気分。遊具の制限は要確認。",
+    swap:"一棟貸切なので、昼寝組は寝室、遊び組はリビング、と家の中で分けられる。チェックインが16:00と遅めなのが最大の制約。",
+    life:"自炊・宅配前提で、キッチンと食洗機あり。風呂・トイレの数と階は要確認。子どもが寝た後はリビングやシアタールームで大人4人が話せる配置。",
+    rain:"室内完結型で雨に強い。ただし到着前（16:00まで）と出発後（10:00以降）の過ごし方を別に用意する必要がある。",
+    plan:"初日午後：木更津周辺で昼食と買い出し→16:00チェックイン→お城探検と滑り台→自炊か宅配で夕食→シアタールームで大人時間。翌日午前：朝食→滑り台で遊び納め→10:00チェックアウト。",
+    cost:"曜日で基本料金が大きく変わり、食事は別です。課金対象は6人（0歳無料）で、目安額は比較表のとおり。清掃費・サービス料とBBQ料金は要確認で、正確な見積もりは公式LINEで提示されます。",
+    confirm:["滑り台の対象年齢・身長・体重、階段や吹き抜けの柵・ベビーゲートの有無","風呂・トイレの数と階、寝室2部屋の配置（階・リビングとの距離・音）","授乳・調乳・離乳食の可否、ベビー布団1組で足りるか（追加可否と料金）","清掃費・サービス料の有無、BBQ料金、希望日の正確な見積もり","木更津駅からの徒歩／タクシー、高速バスの幼児運賃と座席"],
+    links:[["開業時発表（PR TIMES）","https://prtimes.com/main/html/rd/p/000000001.000134765.html"],["運営者の予約案内（公式LINE）","https://page.line.me/734badih"],["現行の宿泊ガイド","https://app.notion.com/p/Cocon-Garden-Guide-33148e73865c8069bcfcd2d1e70afecf"]]
+  }
+},
+{
+  id:"05", short:"君津", name:"Kids’ Play Villa", area:"千葉・君津", type:"一棟貸し",
+  scene:"庭と室内を行き来する。リビング上部のネット、フェンス付き庭のジップライン。",
+  concern:"遊具ごとの年齢・体重制限と、風呂・トイレの数が公式テキストで確認できず要確認。",
+  art:"garden",
+  photo:{label:"室内ネットと庭の写真", url:"https://kidsplayvilla.com/", img:"photos/05-kidsplayvilla-terrace.jpg", caption:"Kids’ Play Villaのテラス。室内からそのまま出られます", alt:"テラスにティピーテントとアウトドアチェア、奥にリビングが見える"},
+  compare:{
+    rain:["室内アスレチックとエアコン付き屋根テラスで雨でも過ごせる。寝室3室あるが、遊び場との距離・遮音・昼寝中の見守り条件は要確認。","https://kidsplayvilla.com/"],
+    toddler:["フェンス付き庭、ドアの安全ロック、低い階段、割れない食器など安全配慮あり。ただし遊具ごとの対象年齢は要確認。","https://nowbooking.airhost.co/ja/houses/680019"],
+    seven:["室内アスレチック、リビング上部のネット、庭のジップライン・滑り台などで体を動かせる。年齢・身長・体重制限と同伴条件は公式記載がなく要確認。","https://kidsplayvilla.com/"],
+    baby:["簡易ベビーベッド1台、ウォーターサーバー、子ども用食器・カトラリーあり。追加貸出の可否、ハイハイ専用区画、授乳・調乳スペース、離乳食の提供・温めは要確認。","https://nowbooking.airhost.co/ja/houses/680019"],
+    adults:["IH3口、冷蔵庫、炊飯器、オーブンレンジ、食器12人分、基本調味料あり。BBQ食材・朝食・出張シェフ等は有料オプション。食洗機の有無と、ゴミ分別・片付け範囲は要確認。","https://nowbooking.airhost.co/ja/houses/680019"],
+    rooms:["テーマの異なる寝室3室。ダブル4台・シングル4台・寝袋2つ、追加料金で布団2セット。リビングから子ども用秘密基地を見守れる。浴室・トイレの数と寝室までの距離は要確認。","https://kidsplayvilla.com/"],
+    access:["公式案内は東京八重洲から高速バスで久留里駅まで約1時間40分、そこからタクシー約4分（徒歩35分、送迎の記載なし）。車は品川駅から約50分、木更津東ICから約15分、駐車場3台が公式目安。","https://kidsplayvilla.com/"],
+    price:["一棟貸しで最大12名まで同一料金・最大14名まで宿泊可。料金は人数・日程で変動し、基本料金に食事が含まれる記載はない（BBQ食材・朝食・出張シェフは有料オプション）。清掃費・税・布団追加料金の内訳と、0歳の人数カウントは要確認。","https://kidsplayvilla.com/"]
+  },
+  detail:{
+    ages:"0歳はベビーベッド1台と子ども用食器あり、授乳・離乳食まわりは要確認。2歳はフェンス付き庭と安全配慮が頼れる。7歳はネットとジップラインが目玉で、制限条件の確認が先。",
+    swap:"寝室3室で家族ごとに分かれやすく、リビング・キッチン・テラスは一体空間。昼寝中の音の伝わり方は要確認。",
+    life:"自炊設備は一通り揃い、食事オプションも有料で選べる。風呂・トイレの数と配置は要確認。子どもが寝た後はリビングとテラスで大人時間。",
+    rain:"室内アスレチックと屋根テラスで雨天対応。庭の遊具は天候次第。",
+    plan:"初日午後：チェックイン後に庭と室内を行き来して遊ぶ→買い出し組と遊び組に分かれる→夕食は自炊かオプション→ネットの下で大人時間。翌日午前：朝食→庭で遊び納め→チェックアウト（時刻は要確認）。",
+    cost:"最大12名まで同一料金のため、7人でも人数加算の対象外と読めます。ただし清掃費・税・寝具追加料と食事代の扱いが未確認で、総額は希望日で見積もりが必要です。",
+    confirm:["希望日における7人1泊の税込総額、清掃費、布団追加料、食事オプション料金","ネット・ジップライン等、遊具ごとの年齢・身長・体重制限と大人の同伴条件","ハイハイ区画、授乳・調乳、離乳食対応、ベビーベッド追加可否","風呂・シャワー・トイレの数、寝室との位置関係、階段ゲートの有無","久留里駅からの送迎有無、タクシー手配可否、チェックイン／アウト前後の利用可否"],
+    links:[["公式サイト","https://kidsplayvilla.com/"],["公式予約ページ","https://nowbooking.airhost.co/ja/houses/680019"]]
+  }
+},
+{
+  id:"06", short:"那須", name:"WANOYADO Kidsna", area:"栃木・那須湯本", type:"一棟貸し",
+  scene:"キッズルームのスライド、エアホッケー、そして星空の天井がある寝室で眠る。",
+  concern:"ベビーベッドはなく事前相談。0歳が7人目として加算されるか要確認。",
+  art:"stars",
+  photo:{label:"キッズルームと星空寝室の写真", url:"https://www.wanoyado.com/kidsna/", img:"photos/06-kidsna-star.jpg", caption:"WANOYADO Kidsnaの星空の天井がある子ども部屋", alt:"ベッドから星空が映る天井を見上げる子どもたち"},
+  compare:{
+    rain:["キッズルーム、2階プレイルームのエアホッケー、屋根付きBBQデッキで雨でも遊べる。寝室4室あるが、各寝室の階数と遊び場からの距離・遮音は要確認。","https://www.wanoyado.com/kidsna/"],
+    toddler:["安全ネット付き大型トランポリン、キッズルーム、ベビーチェア等あり。急な木のアスレチックスライドやトランポリンの対象年齢は要確認。","https://www.wanoyado.com/kidsna/"],
+    seven:["スライド、トランポリン、エアホッケー、星空の天井の子ども専用寝室を楽しめる。年齢・身長・体重制限は公式記載がなく要確認。","https://www.wanoyado.com/kidsna/"],
+    baby:["ベビーチェア、子ども用食器・カトラリー、おもちゃ、絵本あり。ベビーベッドはなく、必要な場合は事前相談。ハイハイ区画、授乳・調乳スペース、離乳食の提供・温めは要確認。","https://www.wanoyado.com/kidsna/faq/"],
+    adults:["システムキッチン（食洗機あり）と屋根付きデッキのガスグリル（無料）で自炊・BBQ。リビングには大テーブル、大画面テレビ、掘りごたつ式スペース、ソファ。食材手配の有無と退去時の片付け範囲は要確認。","https://www.wanoyado.com/kidsna/house/"],
+    rooms:["寝室4室、ベッド8台（ダブル7・シングル1）、最大15名で2家族が分かれて寝やすい。浴室1・トイレ2・洗面台2。寝室・浴室・トイレの階配置と階段ゲートは要確認。","https://www.wanoyado.com/kidsna/house/"],
+    access:["東京駅から那須塩原駅まで新幹線約75分、駅から車・バス約30分。送迎の記載はなく、バス本数・タクシー料金は要確認。車は東京から那須ICまで約2時間（道路状況がよい場合）、ICから約20分。駐車場3台無料。","https://www.wanoyado.com/kidsna/location/"],
+    price:["公式価格は1棟1泊27,600円〜（平日）、金・日29,440円〜、土曜31,280円〜。6名まで同一料金、7人目から1名4,600円／泊、清掃料33,000円／滞在。7人目が加算対象なら概算は平日65,200円〜／土曜68,880円〜。0歳が加算対象か、食事・食材費の扱いは要確認。","https://www.wanoyado.com/kidsna/booking/"]
+  },
+  detail:{
+    ages:"0歳はベビーチェアとおもちゃあり、寝具は事前相談が必須。2歳はトランポリンとキッズルーム（対象年齢は要確認）。7歳はスライド・エアホッケー・星空寝室が目玉。",
+    swap:"寝室4室で昼寝と遊びを分けやすい。階配置と音の伝わり方は要確認。リビングの掘りごたつ式スペースは大人の居場所になる。",
+    life:"自炊・BBQ前提で食洗機あり。浴室1・トイレ2。子どもが寝た後はリビングで大人4人が話せる広さ。",
+    rain:"キッズルーム、プレイルーム、屋根付きデッキで雨天対応が揃う。",
+    plan:"初日午後：到着後にキッズルームとトランポリン→買い出し組と遊び組に分かれる→屋根付きデッキでBBQ→星空寝室で子ども就寝、大人はリビング。翌日午前：朝食→エアホッケーで遊び納め→チェックアウト。",
+    cost:"宿泊料に清掃料33,000円が別途かかる点が最大の特徴です。7人目の加算（4,600円）に0歳が含まれるかで総額が変わるため、希望日での確認が必要です。食事・食材費は別途見込みます。",
+    confirm:["0歳が7人目として加算対象になるか、希望日の税込総額","ベビーベッドの貸出・持ち込み、床布団、ハイハイ区画、授乳・調乳、離乳食対応","スライド・トランポリン・エアホッケーの年齢・身長・体重制限と同伴条件","寝室・浴室・トイレ・キッズルーム・プレイルームの階配置、階段ゲート、昼寝時の遮音","那須塩原駅からの送迎有無、バス・タクシーの実所要時間と料金、食材手配の可否","予約はチェックイン8日前までという条件に希望日が合うか"],
+    links:[["公式・Kidsna","https://www.wanoyado.com/kidsna/"],["館内・設備","https://www.wanoyado.com/kidsna/house/"],["アクセス","https://www.wanoyado.com/kidsna/location/"],["料金・予約","https://www.wanoyado.com/kidsna/booking/"],["FAQ","https://www.wanoyado.com/kidsna/faq/"]]
+  }
+}
+];
+
+const ART = {
+  aquarium:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="300" fill="#BFE3F2"/><path d="M0 210 Q100 180 200 210 T400 205 L400 300 L0 300Z" fill="#4FA8C9"/><path d="M70 150 q45-58 118-50 q-14 22-8 38 q34-6 52 12 q-66 44-162 0z" fill="#FFFDF7" stroke="#172B32" stroke-width="5" stroke-linejoin="round"/><circle cx="216" cy="118" r="6" fill="#172B32"/><path d="M40 248 q30-16 60 0 t60 0 t60 0" fill="none" stroke="#FFFDF7" stroke-width="6" stroke-linecap="round"/><circle cx="322" cy="72" r="34" fill="#FFDA55" stroke="#172B32" stroke-width="5"/><path d="M300 190 q14-26 40-24 q-4 12 0 20 q14-2 22 6 q-28 18-62-2z" fill="#EE6148" stroke="#172B32" stroke-width="4" stroke-linejoin="round"/></svg>`,
+  wood:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="300" fill="#F6E8CF"/><rect y="232" width="400" height="68" fill="#D9B98A"/><g stroke="#172B32" stroke-width="5" stroke-linejoin="round"><rect x="60" y="168" width="64" height="64" fill="#EE6148"/><rect x="132" y="168" width="64" height="64" fill="#FFDA55"/><rect x="96" y="104" width="64" height="64" fill="#7FB069"/><path d="M236 232 L282 140 L328 232Z" fill="#1649C7"/></g><circle cx="92" cy="200" r="14" fill="#FFFDF7"/><path d="M150 216 v-30 M150 186 l18 14 M150 186 l-18 14" stroke="#172B32" stroke-width="6" stroke-linecap="round"/><circle cx="128" cy="136" r="15" fill="#FFFDF7"/><g transform="rotate(-4 320 90)"><rect x="272" y="62" width="96" height="44" rx="12" fill="#FFFDF7" stroke="#172B32" stroke-width="5"/><circle cx="296" cy="112" r="12" fill="#172B32"/><circle cx="344" cy="112" r="12" fill="#172B32"/><rect x="288" y="74" width="26" height="20" fill="#BFE3F2"/><rect x="322" y="74" width="26" height="20" fill="#FFDA55"/></g></svg>`,
+  tower:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="300" fill="#DDEBD8"/><path d="M0 252 L110 150 L190 222 L280 128 L400 238 L400 300 L0 300Z" fill="#9CC5A5"/><g stroke="#172B32" stroke-width="5" stroke-linejoin="round"><rect x="168" y="58" width="66" height="176" fill="#FFF3D6"/><path d="M158 60 L201 18 L244 60Z" fill="#EE6148"/><path d="M234 96 q66 30 52 84 q-10 40 44 54 l-16 30 q-84-18-70-84 q10-46-34-62z" fill="#FFDA55"/><rect x="188" y="92" width="26" height="34" rx="12" fill="#1649C7"/><rect x="188" y="150" width="26" height="34" rx="12" fill="#7FC4DE"/></g><circle cx="72" cy="66" r="28" fill="#FFDA55" stroke="#172B32" stroke-width="5"/><path d="M52 252 q10-44 34-58 M86 252 q-4-40 16-62" stroke="#4E7A51" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`,
+  castle:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="300" fill="#F3E4F0"/><rect y="240" width="400" height="60" fill="#CDB4D6"/><g stroke="#172B32" stroke-width="5" stroke-linejoin="round"><rect x="118" y="118" width="150" height="124" fill="#FFF3D6"/><rect x="96" y="82" width="52" height="90" fill="#FFF3D6"/><rect x="238" y="82" width="52" height="90" fill="#FFF3D6"/><path d="M88 84 L122 36 L156 84Z" fill="#EE6148"/><path d="M230 84 L264 36 L298 84Z" fill="#1649C7"/><rect x="176" y="182" width="36" height="60" rx="17" fill="#1649C7"/><path d="M268 242 Q336 252 356 292 L312 300 Q292 268 246 262Z" fill="#FFDA55"/></g><path d="M122 36 v-18 h34 l-10 9 10 9z" fill="#FFDA55" stroke="#172B32" stroke-width="4" stroke-linejoin="round"/><circle cx="66" cy="70" r="24" fill="#FFDA55" stroke="#172B32" stroke-width="5"/></svg>`,
+  garden:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="300" fill="#DFF0DC"/><rect y="224" width="400" height="76" fill="#8FC48A"/><g stroke="#172B32" stroke-width="5" stroke-linejoin="round"><rect x="52" y="104" width="170" height="122" fill="#FFFDF7"/><path d="M40 106 L137 48 L234 106Z" fill="#EE6148"/><rect x="118" y="168" width="40" height="58" fill="#1649C7"/></g><path d="M222 84 L372 150" stroke="#172B32" stroke-width="5" stroke-linecap="round"/><circle cx="300" cy="118" r="13" fill="#FFDA55" stroke="#172B32" stroke-width="5"/><path d="M300 131 v34 M300 148 l-24 18 M300 148 l26 14 M300 165 l-18 34 M300 165 l22 30" stroke="#172B32" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M36 262 h328 M52 262 v-26 M110 262 v-26 M168 262 v-26 M226 262 v-26 M284 262 v-26 M342 262 v-26" stroke="#FFFDF7" stroke-width="7" stroke-linecap="round"/><circle cx="348" cy="52" r="26" fill="#FFDA55" stroke="#172B32" stroke-width="5"/></svg>`,
+  stars:`<svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect width="400" height="300" fill="#22355E"/><g fill="#FFDA55"><path d="M60 48 l5 14 15 1-11 9 3 15-12-8-12 8 3-15-11-9 15-1z"/><path d="M320 36 l4 11 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z"/><path d="M210 70 l4 11 12 1-9 8 3 12-10-7-10 7 3-12-9-8 12-1z"/><circle cx="130" cy="110" r="4"/><circle cx="280" cy="120" r="4"/><circle cx="360" cy="110" r="4"/></g><path d="M330 78 a34 34 0 1 0 22 52 a27 27 0 1 1-22-52z" fill="#FFF3D6"/><g stroke="#172B32" stroke-width="5" stroke-linejoin="round"><rect x="58" y="196" width="284" height="46" rx="12" fill="#FFFDF7"/><rect x="58" y="168" width="92" height="44" rx="14" fill="#FFDA55"/><path d="M150 196 q96-34 192 0 v46 H150z" fill="#EE6148"/></g><path d="M58 242 v26 M342 242 v26" stroke="#FFFDF7" stroke-width="8" stroke-linecap="round"/></svg>`
+};
+
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const byId = id => FACILITIES.find(f => f.id === id);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* ---------- facility cards ---------- */
+let pairSel = ["01","03"];
+function renderCards(){
+  $("#cards").innerHTML = FACILITIES.map(f => `
+    <article class="card">
+      <div class="art">${f.photo.img
+        ? `<img class="photo-img" src="${f.photo.img}" alt="${esc(f.photo.alt)}" loading="lazy">`
+        : `<a class="photo-link" href="${f.photo.url}" target="_blank" rel="noopener" aria-label="${esc(f.name)}の公式サイトで写真を見る">
+        <span class="pl-main">公式サイトで${esc(f.photo.label)}を見る ↗</span>
+        <span class="pl-sub">実写は掲載許可を確認中です</span></a>`}
+        <span class="num">${f.id}</span></div>
+      ${f.photo.caption?`<p class="photo-cap">${esc(f.photo.caption)}（<a href="${f.photo.url}" target="_blank" rel="noopener">公式サイト</a>）</p>`:""}
+      <div class="body">
+        <h3>${esc(f.name)}</h3>
+        <p class="meta">${esc(f.area)}／${esc(f.type)}</p>
+        <p class="scene">${esc(f.scene)}</p>
+        <p class="concern"><b>気になる条件</b>　${esc(f.concern)}</p>
+        <div class="actions">
+          <button type="button" class="btn primary" data-detail="${f.id}">詳しく見る</button>
+          <button type="button" class="btn ghost" data-pair="${f.id}" aria-pressed="${pairSel.includes(f.id)}">比較に入れる</button>
+        </div>
+      </div>
+    </article>`).join("");
+  $$("[data-detail]").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.detail)));
+  $$("[data-pair]").forEach(b => b.addEventListener("click", () => addToPair(b.dataset.pair)));
+}
+function addToPair(id){
+  if(!pairSel.includes(id)){
+    pairSel = [pairSel[1], id];
+  }
+  syncPairUI(); renderCards();
+  setMode("pair");
+  document.getElementById("compare").scrollIntoView({behavior:"smooth", block:"start"});
+}
+
+/* ---------- detail dialog ---------- */
+let lastFocus = null;
+function openDetail(id){
+  const f = byId(id); if(!f) return;
+  lastFocus = document.activeElement;
+  $("#dlg-title").textContent = `${f.id}　${f.name}`;
+  $("#dlg-meta").textContent = `${f.area}／${f.type}　・　${CHECKED}`;
+  const d = f.detail;
+  $("#dlg-body").innerHTML = `
+    <h4>年齢ごとの遊び方</h4><p>${esc(d.ages)}</p>
+    <h4>保護者が交代する場面</h4><p>${esc(d.swap)}</p>
+    <h4>食事・寝室・水回り</h4><p>${esc(d.life)}</p>
+    <h4>雨天プラン</h4><p>${esc(d.rain)}</p>
+    <h4>初日午後から翌日午前の過ごし方</h4>
+    <p><span class="plan-tag">旅程案</span>${esc(d.plan)}</p>
+    <p class="note">旅程案は過ごし方の例で、確定情報ではありません。営業時間・対象条件は公式でご確認ください。</p>
+    <h4>費用の考え方</h4><p>${esc(d.cost)}</p>
+    <h4>予約前に確認したいこと</h4>
+    <ul>${d.confirm.map(c => `<li>${esc(c)}</li>`).join("")}</ul>
+    <h4>写真で見る</h4>
+    ${f.photo.img?`<figure class="detail-photo"><a href="${f.photo.img}" target="_blank" rel="noopener"><img src="${f.photo.img}" alt="${esc(f.photo.alt)}"></a>
+      <figcaption>${esc(f.photo.caption)}。タップで拡大します。出典：<a href="${f.photo.url}" target="_blank" rel="noopener">公式サイト</a></figcaption></figure>
+      <p>ほかの写真は公式サイトで：<a href="${f.photo.url}" target="_blank" rel="noopener">公式サイトで${esc(f.photo.label)}を見る ↗</a></p>`
+    :`<p>実写の掲載許可を確認中のため、公式サイトの写真へリンクしています：<a href="${f.photo.url}" target="_blank" rel="noopener">公式サイトで${esc(f.photo.label)}を見る ↗</a></p>`}
+    <h4>公式リンク</h4>
+    <ul>${d.links.map(([label,url]) => `<li><a href="${url}" target="_blank" rel="noopener">${esc(label)}</a></li>`).join("")}</ul>`;
+  const dlg = $("#detail-dialog");
+  if(typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
+  $("#dlg-close").focus();
+}
+$("#dlg-close").addEventListener("click", () => $("#detail-dialog").close());
+$("#detail-dialog").addEventListener("close", () => { if(lastFocus) lastFocus.focus(); });
+$("#detail-dialog").addEventListener("click", e => {
+  const r = e.currentTarget.getBoundingClientRect();
+  if(e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.currentTarget.close();
+});
+
+/* ---------- comparison ---------- */
+let mode = "item", curCat = "play", curItem = "rain";
+function cellHTML(f, key){
+  const [text, url] = f.compare[key];
+  return `${esc(text)} <a class="src" href="${url}" target="_blank" rel="noopener" aria-label="${esc(f.name)}の出典を開く">出典</a>`;
+}
+function renderCatTabs(){
+  $("#cat-tabs").innerHTML = CATS.map(c =>
+    `<button type="button" class="chip" data-cat="${c.key}" aria-pressed="${c.key===curCat}">${c.label}<span class="bar"></span></button>`).join("");
+  $$("#cat-tabs [data-cat]").forEach(b => b.addEventListener("click", () => {
+    curCat = b.dataset.cat;
+    const first = ITEMS.find(i => i.cat === curCat);
+    if(first) curItem = first.key;
+    renderCatTabs(); renderItemTabs(); renderMobileCompare();
+  }));
+}
+function renderItemTabs(){
+  const items = ITEMS.filter(i => i.cat === curCat);
+  $("#item-tabs").innerHTML = items.map(i =>
+    `<button type="button" class="chip" data-item="${i.key}" aria-pressed="${i.key===curItem}">${i.label}<span class="bar"></span></button>`).join("");
+  $$("#item-tabs [data-item]").forEach(b => b.addEventListener("click", () => {
+    curItem = b.dataset.item; renderItemTabs(); renderMobileCompare();
+  }));
+}
+function renderMobileCompare(){
+  const item = ITEMS.find(i => i.key === curItem);
+  $("#mobile-compare").innerHTML =
+    `<h3 style="margin:4px 0 2px;font-size:20px">${item.label}</h3>` +
+    FACILITIES.map(f => `
+      <div class="mc-row">
+        <h3><span class="n">${f.id}</span>${esc(f.short)}<span style="font-size:13px;color:var(--muted);font-weight:700">${esc(f.type)}</span></h3>
+        <p>${cellHTML(f, curItem)}</p>
+      </div>`).join("");
+}
+function renderTable(){
+  const head = FACILITIES.map(f =>
+    `<th scope="col" class="${pairSel.includes(f.id)?"hl":""}">${f.id}　${esc(f.short)}<br><span style="font-size:13px;color:var(--muted)">${esc(f.area)}／${esc(f.type)}</span></th>`).join("");
+  const rows = ITEMS.map(i => `
+    <tr><th scope="row">${i.label}</th>
+    ${FACILITIES.map(f => `<td class="${pairSel.includes(f.id)?"hl":""}">${cellHTML(f, i.key)}</td>`).join("")}</tr>`).join("");
+  $("#table-scroll").innerHTML =
+    `<table class="compare"><caption style="text-align:left;padding:13px 15px;font-weight:800">6施設の比較（${CHECKED}）</caption>
+     <thead><tr><th scope="col">項目</th>${head}</tr></thead><tbody>${rows}</tbody></table>`;
+}
+function syncPairUI(){
+  const opts = sel => FACILITIES.map(f =>
+    `<option value="${f.id}" ${f.id===sel?"selected":""}>${f.id}　${esc(f.short)}（${esc(f.type)}）</option>`).join("");
+  $("#pair-a").innerHTML = opts(pairSel[0]);
+  $("#pair-b").innerHTML = opts(pairSel[1]);
+  $$("#pair-a option").forEach(o => o.disabled = o.value === pairSel[1]);
+  $$("#pair-b option").forEach(o => o.disabled = o.value === pairSel[0]);
+  const [a,b] = pairSel.map(byId);
+  $("#pair-head").innerHTML =
+    `<div><span class="n">${a.id}</span>${esc(a.short)}</div><div><span class="n">${b.id}</span>${esc(b.short)}</div>`;
+  $("#pair-body").innerHTML = ITEMS.map(i => `
+    <div class="pair-item"><h3>${i.label}</h3>
+      <div class="pair-cols"><p>${cellHTML(a, i.key)}</p><p>${cellHTML(b, i.key)}</p></div>
+    </div>`).join("");
+  renderTable();
+}
+$("#pair-a").addEventListener("change", e => { pairSel[0] = e.target.value; syncPairUI(); renderCards(); });
+$("#pair-b").addEventListener("change", e => { pairSel[1] = e.target.value; syncPairUI(); renderCards(); });
+$("#pair-swap").addEventListener("click", () => { pairSel.reverse(); syncPairUI(); });
+function setMode(m){
+  mode = m;
+  $("#mode-item").setAttribute("aria-pressed", String(m==="item"));
+  $("#mode-pair").setAttribute("aria-pressed", String(m==="pair"));
+  $("#mobile-compare").hidden = m !== "item";
+  $("#cat-tabs").hidden = m !== "item";
+  $("#item-tabs").hidden = m !== "item";
+  $("#pair-wrap").hidden = m !== "pair";
+}
+$("#mode-item").addEventListener("click", () => setMode("item"));
+$("#mode-pair").addEventListener("click", () => setMode("pair"));
+
+/* ---------- sources ---------- */
+function renderSources(){
+  $("#sources-grid").innerHTML = FACILITIES.map(f => `
+    <div class="src-card">
+      <h3>${f.id}　${esc(f.name)}</h3>
+      <ul>${f.detail.links.map(([label,url]) =>
+        `<li><a href="${url}" target="_blank" rel="noopener">${esc(label)}</a><br><span style="color:var(--muted)">${esc(url)}</span></li>`).join("")}</ul>
+    </div>`).join("");
+}
+
+/* ---------- wish sharing ---------- */
+function parseFragment(){
+  const out = {a:null, ar:[], b:null, br:[]};
+  const hash = location.hash.replace(/^#/, "");
+  if(!hash) return out;
+  const p = new URLSearchParams(hash);
+  if(p.get("v") !== "1") return out;
+  const parseIds = v => {
+    if(!v) return null;
+    const ids = [...new Set(v.split(",").filter(id => byId(id)))].slice(0,2);
+    return ids.length ? ids : null;
+  };
+  const parseReasons = v => {
+    if(!v) return [];
+    return [...new Set(v.split(",").filter(c => REASONS.some(r => r.code === c)))].slice(0,2);
+  };
+  out.a = parseIds(p.get("a")); out.ar = parseReasons(p.get("ar"));
+  out.b = parseIds(p.get("b")); out.br = parseReasons(p.get("br"));
+  if(out.b && !out.a){ out.b = null; out.br = []; }
+  return out;
+}
+const frag = parseFragment();
+const received = frag.a ? {ids:frag.a, reasons:frag.ar} : null;
+const returned = frag.b ? {ids:frag.b, reasons:frag.br} : null;
+/* 受け取った側は家族Bとして選ぶ。端末の既存データ（家族A用）は上書きしない */
+const storeKey = received ? "trip-with-ui-own-b-v1" : "trip-with-ui-own-a-v1";
+let own = {ids:[], reasons:[]};
+try{
+  const saved = JSON.parse(localStorage.getItem(storeKey) || "null");
+  if(saved && Array.isArray(saved.ids)){
+    own.ids = [...new Set(saved.ids.filter(id => byId(id)))].slice(0,2);
+    own.reasons = [...new Set((saved.reasons||[]).filter(c => REASONS.some(r => r.code === c)))].slice(0,2);
+  }
+}catch(e){ /* 保存できない端末ではその場限りで使う */ }
+if(returned && !own.ids.length){ own = {ids:[...returned.ids], reasons:[...returned.reasons]}; }
+function saveOwn(){
+  try{ localStorage.setItem(storeKey, JSON.stringify(own)); }catch(e){}
+}
+const reasonLabel = code => (REASONS.find(r => r.code === code) || {}).label || "";
+function wishSentence(ids, reasons){
+  if(!ids.length) return "";
+  let s = `うちは第1候補が${byId(ids[0]).short}`;
+  if(ids[1]) s += `、第2候補が${byId(ids[1]).short}`;
+  s += "。";
+  if(reasons.length) s += `${reasons.map(reasonLabel).join("と")}を重視したよ。`;
+  return s;
+}
+function buildShareURL(){
+  const base = location.href.split("#")[0];
+  const p = new URLSearchParams();
+  p.set("v","1");
+  if(received){
+    p.set("a", received.ids.join(","));
+    if(received.reasons.length) p.set("ar", received.reasons.join(","));
+    p.set("b", own.ids.join(","));
+    if(own.reasons.length) p.set("br", own.reasons.join(","));
+  }else{
+    p.set("a", own.ids.join(","));
+    if(own.reasons.length) p.set("ar", own.reasons.join(","));
+  }
+  return `${base}#${p.toString()}`;
+}
+function renderWish(){
+  /* received */
+  const ra = $("#received-area");
+  if(received){
+    ra.innerHTML = `<div class="wish-box">
+      <h3>届いた希望（家族A）</h3>
+      <ul class="received-list">
+        <li>第1候補：<b>${received.ids[0]}　${esc(byId(received.ids[0]).name)}</b></li>
+        ${received.ids[1] ? `<li>第2候補：<b>${received.ids[1]}　${esc(byId(received.ids[1]).name)}</b></li>` : ""}
+        ${received.reasons.length ? `<li>理由：${received.reasons.map(reasonLabel).join("、")}</li>` : ""}
+      </ul>
+      <p class="note">下であなたの家族（家族B）の希望を選ぶと、重なった候補が分かります。</p>
+    </div>`;
+    $("#own-title").textContent = "あなたの家族の希望（家族B）";
+  }else{
+    ra.innerHTML = "";
+    $("#own-title").textContent = "わが家の希望";
+  }
+  /* picks */
+  $("#pick-grid").innerHTML = FACILITIES.map(f => {
+    const idx = own.ids.indexOf(f.id);
+    return `<button type="button" class="pick" data-pick="${f.id}" aria-pressed="${idx>=0}">
+      <span class="n">${f.id}</span><span>${esc(f.short)}<span style="display:block;font-size:13px;color:var(--muted);font-weight:700">${esc(f.area)}／${esc(f.type)}</span></span>
+      <span class="rank">${idx===0?"第1候補":idx===1?"第2候補":""}</span>
+    </button>`;
+  }).join("");
+  $$("#pick-grid [data-pick]").forEach(b => b.addEventListener("click", () => {
+    const id = b.dataset.pick;
+    const idx = own.ids.indexOf(id);
+    if(idx >= 0) own.ids.splice(idx,1);
+    else if(own.ids.length < 2) own.ids.push(id);
+    else own.ids[1] = id;
+    saveOwn(); renderWish();
+  }));
+  /* reasons */
+  $("#reason-grid").innerHTML = REASONS.map(r =>
+    `<button type="button" class="chip" data-reason="${r.code}" aria-pressed="${own.reasons.includes(r.code)}">${r.label}<span class="bar"></span></button>`).join("");
+  $$("#reason-grid [data-reason]").forEach(b => b.addEventListener("click", () => {
+    const code = b.dataset.reason;
+    const idx = own.reasons.indexOf(code);
+    if(idx >= 0) own.reasons.splice(idx,1);
+    else if(own.reasons.length < 2) own.reasons.push(code);
+    saveOwn(); renderWish();
+  }));
+  renderShare(); renderResult();
+}
+function renderShare(){
+  const area = $("#share-area");
+  if(!own.ids.length){
+    area.innerHTML = `<p class="empty-msg" style="margin-top:18px">候補を選ぶと、送る文面とリンクがここに出ます。</p>`;
+    return;
+  }
+  const url = buildShareURL();
+  const isReturn = !!received;
+  const text = isReturn
+    ? `うちの希望も選んだよ。${wishSentence(own.ids, own.reasons)} 2家族の結果はこちら。\n${url}`
+    : `${wishSentence(own.ids, own.reasons)} そちらの候補も教えてね。\n${url}`;
+  area.innerHTML = `
+    <p class="field-label">${isReturn ? "結果を送り返す" : "希望を送る"}</p>
+    <div class="share-preview" id="share-preview">${esc(text)}</div>
+    <div class="share-actions">
+      <button type="button" class="btn primary" id="share-btn">${isReturn ? "結果を送り返す" : "希望を送る"}</button>
+      <button type="button" class="btn ghost" id="copy-btn">文面をコピー</button>
+      <button type="button" class="btn ghost" id="reset-btn">最初から選び直す</button>
+    </div>
+    <div id="share-fallback"></div>`;
+  $("#share-btn").addEventListener("click", async () => {
+    if(navigator.share){
+      try{ await navigator.share({title:"ふた家族、どこ行こう？", text}); return; }
+      catch(e){ if(e && e.name === "AbortError") return; }
+    }
+    copyShare(text);
+  });
+  $("#copy-btn").addEventListener("click", () => copyShare(text));
+  $("#reset-btn").addEventListener("click", () => {
+    own = {ids:[], reasons:[]}; saveOwn(); renderWish();
+  });
+}
+async function copyShare(text){
+  const fb = $("#share-fallback");
+  try{
+    await navigator.clipboard.writeText(text);
+    fb.innerHTML = `<p class="note" role="status">コピーしました。そのまま貼って送れます。</p>`;
+  }catch(e){
+    fb.innerHTML = `<p class="field-label">下の文面を選択してコピーしてください</p>
+      <textarea class="share-text" readonly>${esc(text)}</textarea>`;
+    const ta = fb.querySelector("textarea");
+    ta.focus(); ta.select();
+  }
+}
+function renderResult(){
+  const area = $("#result-area");
+  if(!received || !own.ids.length){ area.innerHTML = ""; return; }
+  const overlap = received.ids.filter(id => own.ids.includes(id));
+  const firstMatch = received.ids[0] === own.ids[0];
+  let body = "";
+  if(firstMatch){
+    const f = byId(received.ids[0]);
+    body = `<div class="result-marks"><span class="mark">${f.id}</span><span aria-hidden="true">＝</span><span class="mark">${f.id}</span></div>
+      <p><b>第1希望が一致しました：${esc(f.name)}</b>。あとは日程と空室、予約前の確認事項を詰めるだけです。</p>
+      <div class="share-actions"><button type="button" class="btn primary" data-detail="${f.id}">詳細と確認事項を見る</button></div>`;
+  }else if(overlap.length === 2){
+    body = `<div class="result-marks">${overlap.map(id => `<span class="mark">${id}</span>`).join("")}</div>
+      <p><b>2家族とも選んだ宿が2件あります。</b>並べて比べて、どちらに寄せるか話してみてください。</p>
+      <div class="share-actions"><button type="button" class="btn primary" id="overlap-compare">この2件を並べて比べる</button></div>`;
+  }else if(overlap.length === 1){
+    const f = byId(overlap[0]);
+    body = `<div class="result-marks"><span class="mark">${f.id}</span></div>
+      <p><b>2家族とも選んだ宿は ${esc(f.name)} です。</b>詳細と、予約前に確認したいことを見てみてください。</p>
+      <div class="share-actions"><button type="button" class="btn primary" data-detail="${f.id}">詳細と確認事項を見る</button></div>`;
+  }else{
+    body = `<p><b>重なった候補はありませんでした。</b>双方の第1希望を並べて、理由を聞き合うところからどうぞ。</p>
+      <div class="share-actions"><button type="button" class="btn primary" id="overlap-compare">双方の第1希望を並べて比べる</button></div>`;
+  }
+  area.innerHTML = `<div class="wish-box"><h3>2家族の結果</h3>${body}
+    <p class="note">家族A：${received.ids.map(id => `${id} ${esc(byId(id).short)}`).join("、")}　／　家族B：${own.ids.map(id => `${id} ${esc(byId(id).short)}`).join("、")}</p></div>`;
+  $$("#result-area [data-detail]").forEach(b => b.addEventListener("click", () => openDetail(b.dataset.detail)));
+  const oc = $("#overlap-compare");
+  if(oc) oc.addEventListener("click", () => {
+    pairSel = overlap.length === 2 ? [...overlap] : [received.ids[0], own.ids[0]];
+    syncPairUI(); renderCards(); setMode("pair");
+    document.getElementById("compare").scrollIntoView({behavior:"smooth", block:"start"});
+  });
+}
+
+/* ---------- init ---------- */
+renderCards();
+renderCatTabs(); renderItemTabs(); renderMobileCompare();
+syncPairUI();
+renderSources();
+renderWish();
+setMode("item");
+</script>
 </body>
 </html>
